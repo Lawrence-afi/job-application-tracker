@@ -1,6 +1,6 @@
 const Sidebar = () => {
   return (
-    <aside className="w-70 bg-white border-r border-slate-200 min-h-screen p-6">
+    <aside className="w-70 bg-white border-r border-slate-200 min-h-screen p-6 hidden md:block">
       
       <h1 className="text-xl font-bold text-slate-800 mb-8">
         applitrackr.
