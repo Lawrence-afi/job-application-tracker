@@ -11,20 +11,22 @@ import Sidebar from "../components/layouts/Sidebar";
 
 const TableRow = ({ company, role, status, daysAgo }) => {
   const firstLetter = company.charAt(0).toUpperCase();
-  let appliedDate = new Date().getDate() - new Date(daysAgo).getDate();
+  let appliedDate = new Date(daysAgo).getDate() - new Date().getDate();
   console.log(appliedDate);
+
+
   return (
-    <tr className="border border-t-0 border-solid border-[#CFD7E7]">
+    <tr className="border border-t-0 border-solid bg-white border-[#CFD7E7]">
       <td className="p-4.5">
         <div className="flex gap-4 items-center">
-          <div className="text-xl font-bold border border-[#E5E7EB] w-10 h-10 flex justify-center items-center rounded-lg ">
+          <div className=" font-bold border border-[#E5E7EB] w-10 h-10 flex justify-center items-center rounded-lg ">
             {firstLetter}
           </div>
           <div>
-            <p className="font-bold">
+            <p className="font-bold text-sm">
               {company.charAt(0).toUpperCase() + company.slice(1)}
             </p>
-            <p className="text-[#4C669A]">
+            <p className="text-[#4C669A] text-sm">
               {role.charAt(0).toUpperCase() + role.slice(1)}
             </p>
           </div>
@@ -36,7 +38,7 @@ const TableRow = ({ company, role, status, daysAgo }) => {
         </div>
       </td>
       <td>
-        <div className="text-[#B45309] font-bold bg-[#FFFBEB] text-center max-w-[100.7300033569336px] border rounded-lg py-1 px-2 text-sm ">
+        <div className="text-[#B45309] font-bold bg-[#FFFBEB] text-center max-w-[137.7300033569336px] border rounded-lg py-1 px-2 text-sm ">
           {appliedDate} day(s) ago
         </div>
       </td>
@@ -51,7 +53,7 @@ export default function FollowUps() {
   let averageResponseTime =
     applications.reduce((total, app) => {
       let daysSinceApplied =
-        new Date().getDate() - new Date(app.appliedDate).getDate();
+        new Date(app.appliedDate).getDate() - new Date().getDate();
       return total + daysSinceApplied;
     }, 0) / applications.length || 0;
 
@@ -61,7 +63,7 @@ export default function FollowUps() {
       <div className="m-5 md:m-10 grow">
         <h2 className="text-2xl font-bold ">Follow-up Reminders</h2>
         <div className="md:flex justify-between">
-          <p className="w-[80%]">
+          <p className="w-[80%] md:w-auto">
             Applications that haven't had a status change or contact in 7+ days.
           </p>
           <div className="my-5 md:my-0">
@@ -137,6 +139,13 @@ export default function FollowUps() {
               <td className="py-4.5">LAST UPDATED</td>
             </thead>
             <tbody>
+              {applications.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="text-center py-10 text-[#4C669A]">
+                    No pending follow-ups! Great work!
+                  </td>
+                </tr>
+              )}
               {applications.map((app) => (
                 <TableRow
                   key={app.id}
